@@ -50,6 +50,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -194,6 +196,7 @@ fun CaptureScreen(onOpenGallery: () -> Unit) {
                 Box(
                     Modifier.size(76.dp).clip(CircleShape).border(4.dp, Color.White, CircleShape)
                         .padding(8.dp).clip(CircleShape).background(Color.White)
+                        .semantics { contentDescription = "촬영" }
                         .clickable(enabled = !busy) { shoot() }
                 )
             }

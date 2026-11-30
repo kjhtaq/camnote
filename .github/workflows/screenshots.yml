@@ -1,6 +1,8 @@
 name: Screenshots
 on:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   shots:
     runs-on: ubuntu-latest
@@ -27,3 +29,10 @@ jobs:
         with:
           name: screenshots
           path: shots/
+      - name: Publish screenshots release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete screenshots --yes --cleanup-tag || true
+          gh release create screenshots shots/*.png --title "앱 화면 스크린샷" --notes "에뮬레이터에서 자동 캡처" --prerelease --target "$GITHUB_SHA"

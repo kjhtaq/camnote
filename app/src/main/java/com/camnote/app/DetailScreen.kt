@@ -146,7 +146,7 @@ fun DetailScreen(noteId: String, onBack: () -> Unit) {
             )
 
             Text(
-                "사진은 휴대폰 갤러리의 'CamNote' 앨범에 일반 JPG 파일로도 저장되어 있어 보고서에 바로 쓸 수 있습니다.",
+                "사진은 휴대폰 갤러리의 'CamNote' 앨범에 일반 JPG 파일로 저장되며, 파일 이름은 메모의 첫 줄입니다. 메모를 고치면 파일 이름도 바뀝니다.",
                 color = Color.Gray,
             )
         }
